@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kevin Tân Lê</title>
+<meta name="description" content="Kevin Tân Lê">
+<link rel="stylesheet" href="style.css?v=53">
+<script src="contours.js?v=6" defer></script>
+<script src="signature.js?v=25" defer></script>
+<script src="app.js?v=53" defer></script>
+</head>
+<body>
+<main>
+  <div class="stage">
+    <div class="film">
+      <img class="poster-bg" src="assets/poster.jpg" alt="" aria-hidden="true">
+      <video muted playsinline webkit-playsinline loop preload="metadata" disablepictureinpicture disableremoteplayback src="assets/scene_smooth.mp4?v=2" aria-label="A cloaked figure stands beneath a gothic archway as moonlight sweeps across stone steps."></video>
+      <svg class="silhouette" viewBox="0 0 1080 1430" aria-hidden="true">
+        <defs>
+          <linearGradient id="moonlight" x1="0.35" y1="0" x2="0.65" y2="1">
+            <stop offset="0" stop-color="#f8fcff"/>
+            <stop offset=".45" stop-color="#c3defa"/>
+            <stop offset="1" stop-color="#7fa7d1"/>
+          </linearGradient>
+          <filter id="halo" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="5"/>
+          </filter>
+        </defs>
+        <g id="shards" aria-hidden="true"></g>
+        <path id="glow" fill="none" stroke="#9ec8f5" filter="url(#halo)"/>
+        <path id="line" fill="none" stroke="url(#moonlight)"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Full-viewport overlay synced to .film so text & controls stay inside the scene -->
+  <div class="overlay" aria-live="polite">
+    <div class="legend-wrap">
+      <button class="legend-trigger" type="button" aria-expanded="false" aria-controls="legend-panel" aria-label="Rating legend">★</button>
+      <div class="legend-panel" id="legend-panel" role="note" hidden>
+        <span>★ — Gemini Neon review · 12/24/26</span>
+        <span>10 mo chat history · 2 mo T3 harness</span>
+        <span>historical resumes</span>
+      </div>
+    </div>
+
+    <div class="track-wrap">
+      <button class="now-playing" type="button" aria-expanded="false" aria-controls="track-menu">Theory of Machines · Ben Frost</button>
+      <div class="audio-progress" role="slider" aria-label="Audio progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+        <span class="audio-progress-fill"></span>
+      </div>
+      <div class="track-menu" id="track-menu" role="menu" hidden></div>
+    </div>
+    <button class="audio-toggle" type="button" aria-pressed="false" aria-label="Toggle audio">Sound</button>
+
+    <div class="quote"></div>
+
+    <!-- Minimal mobile-only moonlight play trigger: unlocks video, audio, and reveal in one tap -->
+    <button class="mobile-play" type="button" aria-label="Play experience">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7,4 20,12 7,20"/></svg>
+    </button>
+
+    <div class="domain" id="physical">
+      <div class="domain-title" data-text="Physical"></div>
+      <div class="domain-details" aria-live="off"></div>
+    </div>
+
+    <div class="domain" id="digital">
+      <div class="domain-title" data-text="Digital"></div>
+      <div class="domain-details" aria-live="off"></div>
+    </div>
+
+    <div class="flags" aria-label="United States and Vietnamese heritage">
+      <svg class="flag" viewBox="0 0 38 20" role="img" aria-label="United States flag">
+        <rect width="38" height="20" fill="#f0f0f0"/>
+        <path fill="#b22234" d="M0 0h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38V20H0z"/>
+        <rect width="15.2" height="10.77" fill="#3c3b6e"/>
+        <g fill="#f0f0f0">
+          <circle cx="2.2" cy="1.9" r=".55"/><circle cx="5.2" cy="1.9" r=".55"/><circle cx="8.2" cy="1.9" r=".55"/><circle cx="11.2" cy="1.9" r=".55"/><circle cx="13.8" cy="1.9" r=".55"/>
+          <circle cx="3.7" cy="3.6" r=".55"/><circle cx="6.7" cy="3.6" r=".55"/><circle cx="9.7" cy="3.6" r=".55"/><circle cx="12.5" cy="3.6" r=".55"/>
+          <circle cx="2.2" cy="5.4" r=".55"/><circle cx="5.2" cy="5.4" r=".55"/><circle cx="8.2" cy="5.4" r=".55"/><circle cx="11.2" cy="5.4" r=".55"/><circle cx="13.8" cy="5.4" r=".55"/>
+          <circle cx="3.7" cy="7.1" r=".55"/><circle cx="6.7" cy="7.1" r=".55"/><circle cx="9.7" cy="7.1" r=".55"/><circle cx="12.5" cy="7.1" r=".55"/>
+          <circle cx="2.2" cy="8.9" r=".55"/><circle cx="5.2" cy="8.9" r=".55"/><circle cx="8.2" cy="8.9" r=".55"/><circle cx="11.2" cy="8.9" r=".55"/><circle cx="13.8" cy="8.9" r=".55"/>
+        </g>
+      </svg>
+      <svg class="flag" viewBox="0 0 38 20" role="img" aria-label="Vietnamese heritage flag">
+        <rect width="38" height="20" fill="#e5c13b"/>
+        <rect y="5.6" width="38" height="2" fill="#c1272d"/>
+        <rect y="9" width="38" height="2" fill="#c1272d"/>
+        <rect y="12.4" width="38" height="2" fill="#c1272d"/>
+      </svg>
+    </div>
+
+    <!-- Bottom-right links anchored inside .overlay (clean unified fade after signature, zero ember bloat) -->
+    <nav class="links" aria-label="Links">
+      <span class="resume-wrap">
+        <button class="link resume-trigger" type="button" aria-expanded="false" aria-controls="resume-menu">Resume</button>
+        <span class="resume-menu" id="resume-menu" role="menu" hidden>
+          <a class="resume-opt" role="menuitem" href="assets/Kevin_Le_Resume.html" target="_blank" rel="noopener">HTML</a>
+          <a class="resume-opt" role="menuitem" href="assets/Kevin_Le_Resume.pdf" target="_blank" rel="noopener">PDF</a>
+          <a class="resume-opt" role="menuitem" href="assets/Kevin_Le_Resume.docx" download>DOCX</a>
+        </span>
+      </span>
+      <a class="link" href="https://github.com/butkevinsaid" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="link" href="https://www.linkedin.com/in/ktanle/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="link" href="mailto:5x9srgr62@mozmail.com">Contact</a>
+    </nav>
+  </div>
+
+  <!-- Monumental bottom-center signature outside .film -->
+  <div class="sig-stage" role="img" aria-label="Kevin Tân Lê">
+    <svg class="sig-line" viewBox="0 0 460 137" aria-hidden="true"></svg>
+  </div>
+
+  <!-- Single cached emulsion grain layer across both video and text (zero mask clipping) -->
+  <div class="emulsion-grain" aria-hidden="true"></div>
+
+  <!-- Standalone native HTML5 audio clock (randomized track selected on reload in app.js) -->
+  <audio id="bg-audio" preload="metadata" aria-hidden="true"></audio>
+
+  <p id="error" role="status"></p>
+</main>
+</body>
+</html>

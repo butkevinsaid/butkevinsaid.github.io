@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kevin Le — Resume</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: #000;
+      background: #fff;
+      font-size: 9.0pt;
+      line-height: 1.32;
+    }
+    .page {
+      width: 8.5in;
+      margin: 0 auto;
+      padding: 0.42in 0.54in;
+    }
+    header {
+      border-bottom: 1px solid #000;
+      padding-bottom: 5px;
+      margin-bottom: 9px;
+    }
+    h1 {
+      font-size: 17pt;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 2px;
+    }
+    .contact {
+      font-size: 8.5pt;
+      color: #222;
+    }
+    .contact a {
+      color: #000;
+      text-decoration: none;
+    }
+    .contact a:hover {
+      text-decoration: underline;
+    }
+    section {
+      margin-bottom: 9px;
+    }
+    h2 {
+      font-size: 8.6pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid #bbb;
+      padding-bottom: 2px;
+      margin-bottom: 5px;
+    }
+    .skills p {
+      margin-bottom: 1.5px;
+      font-size: 8.6pt;
+    }
+    .item {
+      margin-bottom: 5.5px;
+    }
+    .item:last-child {
+      margin-bottom: 0;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .title {
+      font-weight: 700;
+      font-size: 9.0pt;
+    }
+    .stack {
+      font-weight: 400;
+      color: #444;
+      font-size: 8.4pt;
+    }
+    .date {
+      font-size: 8.4pt;
+      color: #333;
+      white-space: nowrap;
+    }
+    ul {
+      margin-left: 15px;
+      margin-top: 1.5px;
+    }
+    li {
+      margin-bottom: 1.5px;
+    }
+    @media print {
+      @page { size: letter; margin: 0; }
+      .page { padding: 0.42in 0.54in; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Kevin Le</h1>
+      <div class="contact">
+        Garden Grove, CA &nbsp;|&nbsp;
+        <a href="mailto:5x9srgr62@mozmail.com">5x9srgr62@mozmail.com</a> &nbsp;|&nbsp;
+        <a href="https://github.com/butkevinsaid">github.com/butkevinsaid</a> &nbsp;|&nbsp;
+        <a href="https://linkedin.com/in/ktanle">linkedin.com/in/ktanle</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Skills</h2>
+      <div class="skills">
+        <p><strong>Languages:</strong> Rust (no_std, Tokio), Python (uv, pytest), Java, C++, SQL</p>
+        <p><strong>Systems &amp; Networking:</strong> Linux (Ubuntu, WSL, systemd), Tailscale, SSH, TCP/IP, MITM proxies, SQLite, Docker, Cloudflare</p>
+        <p><strong>On-Chain &amp; Markets:</strong> Solana / SVM (Pinocchio, SPL), Kalshi &amp; Polymarket APIs, WebSockets</p>
+        <p><strong>AI &amp; Tooling:</strong> T3 Code, MCP, multi-model agent workflows, parity verification</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+
+      <div class="item">
+        <div class="row">
+          <div class="title">pinocchio-jupiter-perps <span class="stack">(Rust, no_std, Solana SVM)</span></div>
+          <div class="date">2026</div>
+        </div>
+        <ul>
+          <li>Rewrote a Jupiter Perpetuals arbitrage program in zero-dependency no_std Rust (Pinocchio), reading raw account memory instead of Anchor deserialization.</li>
+          <li>Cut binary size 217 KB &rarr; 27 KB and read compute by 93.5% (15.5x faster); ran a 2-CPI atomic arb in 5,210 CU (593 CU fast-revert when paused).</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="row">
+          <div class="title">OrbisCloud <span class="stack">(Python/FastAPI, Java, Velocity, Paper/Folia, Discord, Next.js)</span></div>
+          <div class="date">2026</div>
+        </div>
+        <ul>
+          <li>Built a multi-service Minecraft network backend (<code>orbis-bot</code>, <code>orbis-velocity-link</code>, <code>orbis-paper-agent</code>, <code>orbis-host-agent</code>, <code>orbis-web</code>) with signed action queues and systemd service control.</li>
+          <li>Shipped unified hybrid auth across Java Premium (Mojang), Bedrock/Geyser (Floodgate), and cracked/offline clients using Discord 2FA (SHA-256) challenges.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="row">
+          <div class="title">Ossyria Forge <span class="stack">(Rust, TCP/IP, Binary Protocol MITM)</span></div>
+          <div class="date">2026</div>
+        </div>
+        <ul>
+          <li>Engineered a Rust TCP MITM proxy for live binary packet inspection, deduplication, fuzzing, and deterministic payload manipulation.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="row">
+          <div class="title">FATE: Destiny Rewrite <span class="stack">(Rust, Determinism &amp; Latency)</span></div>
+          <div class="date">2026</div>
+        </div>
+        <ul>
+          <li>Ported legacy runtime paths to Rust targeting byte-for-byte identical output against baseline, cutting hot-path overhead via latency tuning and deduplication.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="row">
+          <div class="title">btc15min &amp; Home Network <span class="stack">(Python, SQLite, WebSockets, Ubuntu, Tailscale)</span></div>
+          <div class="date">2026</div>
+        </div>
+        <ul>
+          <li>Built 5m/15m BTC fair-value and market-making bots on Kalshi and Polymarket with SQLite replay ledgers, vol gating, and pytest checks.</li>
+          <li>Operate a secondary Ubuntu node over Tailscale offloaded for continuous tick recording, trading processes, and background multi-agent runs via SSH and T3 Code.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+
+      <div class="item">
+        <div class="row">
+          <div class="title">Service Technician, Walmart Auto Care Center</div>
+          <div class="date">Santa Ana, CA | Apr 2025 - Jan 2026</div>
+        </div>
+        <ul>
+          <li>Completed 4,000+ oil changes, tire mounts/balances, and inspections across domestic/import vehicles (~0.1% comeback rate, zero damage claims).</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="row">
+          <div class="title">Delivery Station Associate, Amazon Logistics (DFX9 / DFX11 / DCX2)</div>
+          <div class="date">Orange County, CA | Oct 2022 - Present</div>
+        </div>
+        <ul>
+          <li>Top 5% hourly stow rate (300+ packages/hr) across seasonal and ongoing station shifts.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="row">
+          <div class="title">Parts Delivery Driver, AEM Pro</div>
+          <div class="date">Orange County, CA | Jan 2023 - Jul 2023</div>
+        </div>
+        <ul>
+          <li>Delivered automotive parts from warehouses to dealerships, independent shops, and municipal garages across Orange County.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="item">
+        <div class="row">
+          <div class="title">UEI College, Automotive Technology Program</div>
+          <div class="date">Garden Grove, CA | Jan 2025 - Nov 2025</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
